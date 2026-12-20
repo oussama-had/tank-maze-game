@@ -1,0 +1,244 @@
+/* l'ensemble de la page web visible */
+body {
+    font-family: 'Times New Roman';
+    background-color: #222222;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    margin: 0;
+}
+/* le titre au-dessus du jeu */
+.titre-jeu{
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+}
+/* La grande boîte qui contient tout le jeu */
+#game-app {
+    background-color: #3b3e42;
+    padding: 1px;
+    border: 4px ;
+    display: flex;
+    flex-direction: column;
+}
+
+#top-section {
+    border: 4px ;
+    display: flex;
+}
+
+/* PANNEAU D'INFORMATION Score et fuel et la boite rouge */
+#info-panel {
+    background-color: #a5a8aa;
+    margin-top: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+/* Les deux boîtes noires Score et Fuel */
+.info-box {
+    background-color: #292d32;
+    border:4px;
+    padding: 15px;
+    margin-top: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-bottom: 4px;
+}
+/* La grande boite rouge en gauche */
+.boit-rouge{
+    background-color: #f00000;
+    border:4px;
+    padding: 15px;
+    height: 250px;
+    margin-top: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+/* la taille des titres "Score" et "Fuel" */
+.info-box h2 {
+    margin:5px;
+    font-size: 30px;
+}
+/* la taille et type de les valeurs du score et de l'essence*/
+.info-box span {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+/* --- espace de jeu --- */
+#maze-container {
+    display: grid;
+    grid-template-columns: repeat(15, 30px);
+    grid-template-rows: repeat(15, 30px);
+    gap: 2px;
+    background-color: #e0e0e0; 
+    border: 3px solid #666;
+}
+/* Style de base pour toutes les cases*/
+.tile {
+    width: 30px;
+    height: 30px;
+    background-color: #ffffff; /* les cares vide */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: white;
+      
+}
+
+/* --- style et COULEURS DES BLOCS --- */
+.block-1 {
+           background-color: #00c800;
+           border: 5px outset #008400;
+           display: flex;
+           width: 20px;
+           height: 20px;
+} 
+.block-2 { background-color: #0028d8; 
+           border: 5px outset #15121d;
+           display: flex;
+           width: 20px;
+           height: 20px;
+}
+.block-3 { background-color: #f00000;
+           border: 5px outset #b40101;
+           display: flex;
+           width: 20px;
+           height: 20px;
+}
+
+/* --- LES IMAGES DU JEU --- */
+.treasure {
+    background-image: url('/assets/tresor.png');
+    background-size: 24px; 
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.tank {
+    background-image: url('/assets/vehicule.png'); 
+    background-size: 28px;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative; 
+}
+
+/* --- les boton de controle --- */
+#controls-panel {
+    border: 4px;
+    background-color: #292d32;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 8px;
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+
+.middle-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+button {
+    padding: 10px 15px; /* la lengueur et largeur des cares */
+    font-size: 14px; /* la taile de l'ecriteur */
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 2px;
+}
+
+button:active {
+    background-color: #008400;
+}
+
+.reset-button {
+    background-color: white;
+    color: #000000;
+    margin-left: 30px;
+}
+
+.reset-button:active {
+    background-color: #f00000;
+    
+}
+
+
+/* --- ADAPTATION POUR LES TÉLÉPHONES */
+@media (max-width: 768px) {
+    body {
+        padding: 5px; 
+    }
+
+    #game-app {
+        width: 100%;
+        align-items: center;
+    }
+
+    #top-section {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    #info-panel {
+        display: flex;
+        width: 90%;
+        justify-content: space-around;
+        margin-bottom: 10px;
+    }
+
+    .boit-rouge {
+        display: none; 
+    }
+
+    .info-box {
+        padding: 10px;
+    }
+    .info-box h2 {
+        font-size: 20px;
+    }
+
+    #maze-container {
+        grid-template-columns: repeat(15, 20px);
+        grid-template-rows: repeat(15, 20px);
+    }
+
+    .tile {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+    }
+
+    .block-1, .block-2, .block-3 {
+        width: 12px;
+        height: 12px;
+        border-width: 3px;
+    }
+
+    .treasure, .tank {
+        background-size: 80%;
+    }
+
+    #controls-panel {
+        flex-wrap: wrap;
+        padding: 10px;
+        width: 100%;
+    }
+    
+    .reset-button {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 10px;
+    }
+}

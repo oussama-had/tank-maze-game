@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Labyrinthe du Tank</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <h1 class="titre-jeu">Labyrinthe du Tank</h1>
+    <div id="game-app">
+        
+        <div id="top-section">
+            <!-- espace pour controler le score et fuel -->
+            <aside id="info-panel">
+                <div class="info-box">
+                    <h2>Score</h2>
+                    <span id="score-display">0</span>
+                </div>
+                <div class="info-box">
+                    <h2>Fuel</h2>
+                    <span id="fuel-display">50/50</span>
+                </div>
+                <div class="boit-rouge"> </div>
+            </aside>
+
+            <main id="maze-container">
+                <!-- espace de jeu est générée par JavaScript -->
+            </main>
+            
+        </div>
+
+        <!-- les boton de controle -->
+        <footer id="controls-panel">
+            <button id="btn-turn-left">Turn left</button>
+            
+            <div class="middle-controls">
+                <button id="btn-forward">Forward</button>
+                <button id="btn-shoot">Shoot</button>
+            </div>
+            
+            <button id="btn-turn-right">Turn right</button>
+            
+            <button id="btn-reset" class="reset-button">Reset</button>
+        </footer>
+
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
